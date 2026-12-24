@@ -226,6 +226,7 @@ class DemoStore:
             "crossCurriculum": list(config.DEFAULT_CROSS_CURRICULUM),
             "topics": topics,
             "configured": True,
+            "warnings": [],
         }
 
     def list_lessons(self, q="", grade="", subject="", topic="", cross="", page=1, page_size=24):

@@ -116,6 +116,10 @@ code { background: #eaece8; padding: 1px 5px; border-radius: 4px; font-size: .9e
 .demo-banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 0; }
 .demo-banner .link-btn { color: #9a5c0f; }
 
+.setup-notice { background: #fdecec; border-bottom: 1px solid #f5c6c6; color: #912018; font-size: 13.5px; }
+.setup-notice .container { padding: 10px 0; }
+.setup-notice ul { margin: 4px 0 0; padding-left: 20px; }
+
 /* Hero */
 .hero {
   background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #163a43 100%);

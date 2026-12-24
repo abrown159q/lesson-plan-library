@@ -384,6 +384,12 @@
     }
 
     setupFilters();
+    const warnings = state.config.filters.warnings || [];
+    if (warnings.length) {
+      $('#setupNoticeText').innerHTML = '<strong>YClas setup check:</strong><ul>' +
+        warnings.map((w) => '<li>' + esc(w) + '</li>').join('') + '</ul>';
+      $('#setupNotice').hidden = false;
+    }
     updateUserUI();
     await loadFavorites();
     await loadLessons();

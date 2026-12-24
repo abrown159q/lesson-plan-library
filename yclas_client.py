@@ -35,7 +35,15 @@ class YclasClient:
         if params:
             url += "?" + urllib.parse.urlencode(params)
 
-        headers = {"Accept": "application/json"}
+        # Some YClas sites sit behind Cloudflare bot checks that reject the
+        # default "Python-urllib/..." user agent with Error 1010.
+        headers = {
+            "Accept": "application/json",
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            ),
+        }
         if self.api_key.startswith("yck_"):
             headers["Authorization"] = "Bearer " + self.api_key
         else:
@@ -96,7 +104,7 @@ class YclasClient:
         try:
             fields = self._request("GET", "customfields")
             if isinstance(fields, dict):
-                fields = fields.get("customfields", [])
+                fields = fields.get("fields") or fields.get("customfields") or []
             by_name = {}
             for field in fields or []:
                 name = str(field.get("name", "")).lower()
@@ -125,6 +133,19 @@ class YclasClient:
             options["configured"] = all(
                 k in by_name for k in ("grade", "subject", "topic", "cross_curriculum")
             )
+            warnings = []
+            category_id = self.resolve_category_id()
+            for name in ("grade", "subject", "topic", "cross_curriculum", "lesson_file", "duration"):
+                field = by_name.get(name)
+                if not field:
+                    warnings.append("Missing YClas custom field: " + name)
+                    continue
+                cats = field.get("categories")
+                if category_id and cats and str(category_id) not in [str(c) for c in cats]:
+                    warnings.append(
+                        "Custom field '%s' is not assigned to the Lesson Plans category (%s)." % (name, category_id)
+                    )
+            options["warnings"] = warnings
         except YclasError:
             pass  # Keep defaults if custom fields cannot be read.
         self._filter_options = options
@@ -250,7 +271,8 @@ class YclasClient:
     # ------------------------------------------------------------------ Auth
 
     def login(self, email, password):
-        result = self._request("GET", "auth/login", params={"email": email, "password": password})
+        # POST keeps the password out of the URL (recent YClas versions require it).
+        result = self._request("POST", "auth/login", body={"email": email, "password": password})
         user = result.get("user", result) if isinstance(result, dict) else {}
         return self._public_user(user), user.get("user_token")
 

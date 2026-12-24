@@ -19,7 +19,10 @@ python server.py
 Open <http://localhost:8000>.
 
 In demo mode you can sign in with `rivera@example.com` / `password123`, or create a
-new account. Six sample lesson plans are included.
+new account. Six sample lesson plans are included, each with a downloadable PDF
+handout in `sample_plans/` (copied into `uploads/` on startup) so you can test the
+**Open / Download** button right away. Regenerate them with
+`python generate_sample_pdfs.py`.
 
 ## Connect YClas
 
@@ -107,4 +110,5 @@ the teacher.
 - `store.py` — local demo backend (same interface as `YclasClient`)
 - `config.py`, `.env.example` — configuration
 - `public/index.html`, `public/styles.css`, `public/app.js` — front end
-- `data/demo_db.json`, `uploads/` — created automatically at runtime
+- `generate_sample_pdfs.py`, `sample_plans/*.pdf` — PDF handouts for the demo lessons
+- `data/demo_db.json`, `uploads/` — demo database and served files (created/updated at runtime)

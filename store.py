@@ -6,11 +6,19 @@ so the website can be explored before connecting a real YClas marketplace.
 import hashlib
 import json
 import os
+import re
+import shutil
 import threading
 import time
 import uuid
 
 import config
+
+SAMPLE_DIR = os.path.join(config.BASE_DIR, "sample_plans")
+
+
+def sample_pdf_name(title):
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") + ".pdf"
 
 
 def _hash_password(password, salt):
@@ -168,6 +176,31 @@ class DemoStore:
                 "lessons": SAMPLE_LESSONS,
                 "favorites": {},
             })
+        self._ensure_sample_pdfs()
+
+    def _ensure_sample_pdfs(self):
+        """Copy the bundled sample PDFs into uploads/ and attach them to sample lessons."""
+        os.makedirs(config.UPLOAD_DIR, exist_ok=True)
+        if not os.path.isdir(SAMPLE_DIR):
+            return
+        mapping = {}
+        for sample in SAMPLE_LESSONS:
+            name = sample_pdf_name(sample["title"])
+            src = os.path.join(SAMPLE_DIR, name)
+            if os.path.isfile(src):
+                shutil.copyfile(src, os.path.join(config.UPLOAD_DIR, name))
+                mapping[sample["id"]] = "/uploads/" + name
+
+        db = self._read()
+        changed = False
+        for lesson in db["lessons"]:
+            url = mapping.get(lesson.get("id"))
+            if url and (not lesson.get("fileUrl") or lesson["fileUrl"].startswith("/uploads/")):
+                if lesson.get("fileUrl") != url:
+                    lesson["fileUrl"] = url
+                    changed = True
+        if changed:
+            self._write(db)
 
     def _read(self):
         with self.lock:

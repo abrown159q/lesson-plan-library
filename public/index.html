@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson Library — Share &amp; Discover Teaching Plans</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path d="M9 7h7M9 11h5"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Lesson<span>Library</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="browse">Browse</button>
+        <button class="nav-link" data-view="mine">My Plans</button>
+        <button class="nav-link" data-view="saved">Saved</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-primary" id="openUploadBtn">+ Upload plan</button>
+        <button class="btn btn-ghost" id="authBtn">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-banner" id="demoBanner" hidden>
+    <div class="container demo-banner-inner">
+      <span><strong>Demo mode</strong> — stored locally on this computer. Add your YClas site URL and API key in <code>.env</code> to connect YClas.</span>
+      <button class="link-btn" id="demoHelpBtn">Setup guide</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">For teachers, by teachers</p>
+        <h1>Find and share ready-to-teach lesson plans.</h1>
+        <p class="hero-sub">Tag every plan by grade, subject, topic, and cross-curriculum connection so great ideas are easy to find and adapt.</p>
+      </div>
+      <div class="hero-search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search lesson plans, topics, objectives…" autocomplete="off">
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <section class="filters" aria-label="Filter lesson plans">
+      <div class="filter-grid">
+        <label class="field">
+          <span>Grade</span>
+          <select id="filterGrade"><option value="">All grades</option></select>
+        </label>
+        <label class="field">
+          <span>Subject</span>
+          <select id="filterSubject"><option value="">All subjects</option></select>
+        </label>
+        <label class="field">
+          <span>Topic</span>
+          <input type="text" id="filterTopic" placeholder="Any topic" list="topicSuggestions" autocomplete="off">
+          <datalist id="topicSuggestions"></datalist>
+        </label>
+        <label class="field">
+          <span>Cross-curriculum connection</span>
+          <select id="filterCross"><option value="">All connections</option></select>
+        </label>
+      </div>
+      <div class="filter-footer">
+        <span class="results-count" id="resultsCount">Loading lesson plans…</span>
+        <button class="link-btn" id="clearFiltersBtn">Clear filters</button>
+      </div>
+    </section>
+
+    <section id="lessonGrid" class="lesson-grid" aria-live="polite"></section>
+    <div id="emptyState" class="empty-state" hidden>
+      <div class="empty-icon" aria-hidden="true">📚</div>
+      <h2 id="emptyTitle">No lesson plans found</h2>
+      <p id="emptyText">Try clearing a filter, or upload the first plan for this tag.</p>
+      <button class="btn btn-primary" id="emptyUploadBtn">Upload a lesson plan</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Lesson Library · powered by <a href="https://yclas.com" target="_blank" rel="noopener">YClas</a></span>
+      <span id="footerMode"></span>
+    </div>
+  </footer>
+
+  <!-- Detail modal -->
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal-close" data-close="detailModal" aria-label="Close">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Upload modal -->
+  <div class="modal-backdrop" id="uploadModal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="uploadHeading">
+      <button class="modal-close" data-close="uploadModal" aria-label="Close">×</button>
+      <h2 id="uploadHeading">Upload a lesson plan</h2>
+      <p class="modal-sub">Add your plan and tag it so other teachers can find it.</p>
+      <form id="uploadForm" enctype="multipart/form-data">
+        <div class="field">
+          <span>Title <em>*</em></span>
+          <input name="title" required maxlength="145" placeholder="e.g. Fractions in the Kitchen: Recipe Scaling">
+        </div>
+        <div class="field">
+          <span>Lesson summary &amp; objectives <em>*</em></span>
+          <textarea name="description" rows="6" required placeholder="Overview, objectives, materials, activities, and assessment…"></textarea>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Grade <em>*</em></span>
+            <select name="grade" id="uploadGrade" required></select>
+          </label>
+          <label class="field">
+            <span>Subject <em>*</em></span>
+            <select name="subject" id="uploadSubject" required></select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            <span>Topic <em>*</em></span>
+            <input name="topic" required placeholder="e.g. Fractions &amp; Ratios" list="topicSuggestions">
+          </label>
+          <label class="field">
+            <span>Duration</span>
+            <input name="duration" placeholder="e.g. 60 minutes">
+          </label>
+        </div>
+        <fieldset class="field cross-field">
+          <legend>Cross-curriculum connection <em>*</em></legend>
+          <p class="hint">Select all that apply — pick at least one.</p>
+          <div class="checkbox-grid" id="uploadCross"></div>
+        </fieldset>
+        <div class="field">
+          <span>Attach the plan file</span>
+          <label class="dropzone" id="dropzone">
+            <input type="file" name="file" id="fileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.odt,.rtf,.txt,.md,.png,.jpg,.jpeg,.webp">
+            <span id="dropzoneText">Choose a file or drag it here</span>
+            <small>PDF, Word, PowerPoint, text or image · up to 15 MB</small>
+          </label>
+        </div>
+        <div class="field">
+          <span>Or link to a shared document</span>
+          <input name="fileUrl" type="url" placeholder="https://drive.google.com/… (optional if a file is attached)">
+          <small class="hint">Great for Google Drive or Dropbox files.</small>
+        </div>
+        <p class="form-error" id="uploadError" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="uploadModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="uploadSubmitBtn">Publish lesson plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth modal -->
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+      <button class="modal-close" data-close="authModal" aria-label="Close">×</button>
+      <h2 id="authHeading">Sign in</h2>
+      <div class="tabs">
+        <button class="tab active" data-auth-tab="login">Sign in</button>
+        <button class="tab" data-auth-tab="register">Create account</button>
+      </div>
+      <form id="authForm">
+        <label class="field" id="nameField" hidden>
+          <span>Your name</span>
+          <input name="name" autocomplete="name" placeholder="Ms. Rivera">
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input name="email" type="email" required autocomplete="email" placeholder="you@school.edu">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input name="password" type="password" required autocomplete="current-password" placeholder="••••••••">
+        </label>
+        <p class="form-error" id="authError" hidden></p>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" id="authSubmitBtn">Sign in</button>
+        </div>
+      </form>
+      <p class="demo-hint" id="demoHint" hidden>Try <code>rivera@example.com</code> / <code>password123</code></p>
+    </div>
+  </div>
+
+  <!-- Setup guide modal -->
+  <div class="modal-backdrop" id="helpModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="helpHeading">
+      <button class="modal-close" data-close="helpModal" aria-label="Close">×</button>
+      <h2 id="helpHeading">Connect your YClas site</h2>
+      <p class="modal-sub">This demo stores plans locally. To use YClas as the backend:</p>
+      <ol style="padding-left:20px; line-height:1.8">
+        <li>In your YClas admin panel, create a category named <strong>Lesson Plans</strong> and these custom fields:
+          <code>grade</code>, <code>subject</code>, <code>topic</code>, <code>cross_curriculum</code>, <code>lesson_file</code> (URL), <code>duration</code>.
+        </li>
+        <li>Copy your API key from <strong>Settings › General › Advanced</strong> (or create a scoped key in <strong>Add-ons › API keys</strong>).</li>
+        <li>Create a <code>.env</code> file next to <code>server.py</code> with:
+          <pre style="background:#f2f4f1;padding:10px;border-radius:8px;overflow:auto">YCLAS_BASE_URL=https://your-yclas-site.com
+YCLAS_API_KEY=your_key_here</pre>
+        </li>
+        <li>Restart <code>python server.py</code>.</li>
+      </ol>
+      <p class="hint">See <code>README.md</code> for full details, including file hosting options.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

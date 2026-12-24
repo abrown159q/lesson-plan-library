@@ -1,0 +1,145 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Ms. Rivera",
+      "email": "rivera@example.com",
+      "salt": "demo",
+      "password": "692658bf14f9eff2e256b44ba4cdae5c569ae45ecfb802a875a352b8edc8546a"
+    },
+    {
+      "id": "2",
+      "name": "Mr. Chen",
+      "email": "chen@example.com",
+      "salt": "demo",
+      "password": "692658bf14f9eff2e256b44ba4cdae5c569ae45ecfb802a875a352b8edc8546a"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "1001",
+      "title": "Fractions in the Kitchen: Recipe Scaling",
+      "description": "Students scale a class recipe up and down to serve different group sizes, using equivalent fractions and mixed numbers. Includes a hands-on measuring station, partner problems, and an exit ticket.\n\nObjectives: find equivalent fractions; add and multiply fractions by whole numbers; explain units in a real-world context.",
+      "grade": "5",
+      "subject": "Mathematics",
+      "topic": "Fractions & Ratios",
+      "crossCurriculum": [
+        "STEM / STEAM",
+        "Health & Wellness",
+        "Financial Literacy"
+      ],
+      "fileUrl": "",
+      "duration": "60 minutes",
+      "author": "Ms. Rivera",
+      "ownerId": "1",
+      "created": "2026-11-18",
+      "url": "",
+      "image": ""
+    },
+    {
+      "id": "1002",
+      "title": "Photosynthesis & the Carbon Cycle",
+      "description": "A lab-based inquiry where students observe leaf disks floating as oxygen is produced, then connect the reaction to the global carbon cycle. Students write a short evidence-based explanation using data from the experiment.",
+      "grade": "7",
+      "subject": "Science",
+      "topic": "Ecosystems & Energy",
+      "crossCurriculum": [
+        "STEM / STEAM",
+        "Environmental Education",
+        "Literacy Across Curriculum"
+      ],
+      "fileUrl": "",
+      "duration": "90 minutes",
+      "author": "Mr. Chen",
+      "ownerId": "2",
+      "created": "2026-11-22",
+      "url": "",
+      "image": ""
+    },
+    {
+      "id": "1003",
+      "title": "Perspective Poems: Writing Through Someone Else's Eyes",
+      "description": "Students read two poems written from historical perspectives, identify sensory details and voice, then draft their own poem from the point of view of a person in a selected era. Peer revision checklist included.",
+      "grade": "8",
+      "subject": "English Language Arts",
+      "topic": "Poetry & Voice",
+      "crossCurriculum": [
+        "History & Culture",
+        "Art Integration",
+        "Literacy Across Curriculum"
+      ],
+      "fileUrl": "",
+      "duration": "75 minutes",
+      "author": "Ms. Rivera",
+      "ownerId": "1",
+      "created": "2026-12-02",
+      "url": "",
+      "image": ""
+    },
+    {
+      "id": "1004",
+      "title": "Mapping Local History with Coordinates",
+      "description": "Learners plot historic landmarks of their town on a coordinate grid, calculate distances, and research one site's story. Culminates in a small group map exhibit.",
+      "grade": "6",
+      "subject": "Social Studies",
+      "topic": "Local History & Geography",
+      "crossCurriculum": [
+        "Math Integration",
+        "History & Culture",
+        "Technology Integration"
+      ],
+      "fileUrl": "",
+      "duration": "2 class periods",
+      "author": "Mr. Chen",
+      "ownerId": "2",
+      "created": "2026-12-08",
+      "url": "",
+      "image": ""
+    },
+    {
+      "id": "1005",
+      "title": "Weather Data & Bar Graphs",
+      "description": "Students collect a week of daily temperatures, build bar graphs and line plots, and compare their data with a nearby city. Includes printable graph templates and discussion prompts about climate patterns.",
+      "grade": "3",
+      "subject": "Mathematics",
+      "topic": "Data & Graphing",
+      "crossCurriculum": [
+        "STEM / STEAM",
+        "Environmental Education"
+      ],
+      "fileUrl": "",
+      "duration": "45 minutes",
+      "author": "Ms. Patel",
+      "ownerId": "3",
+      "created": "2026-12-12",
+      "url": "",
+      "image": ""
+    },
+    {
+      "id": "1006",
+      "title": "Design a Sustainable Classroom Garden",
+      "description": "Teams design a small garden bed within a budget, choosing plants suited to the local climate, calculating area and cost, and presenting a scaled drawing. Connects life science with measurement and civic responsibility.",
+      "grade": "5",
+      "subject": "Science",
+      "topic": "Plants & Sustainability",
+      "crossCurriculum": [
+        "STEM / STEAM",
+        "Environmental Education",
+        "Financial Literacy",
+        "Art Integration"
+      ],
+      "fileUrl": "",
+      "duration": "3 class periods",
+      "author": "Ms. Patel",
+      "ownerId": "3",
+      "created": "2026-12-19",
+      "url": "",
+      "image": ""
+    }
+  ],
+  "favorites": {
+    "1": [
+      "1001"
+    ]
+  }
+}
